@@ -45,9 +45,9 @@ export class GameController {
       const raw = window.localStorage.getItem(GAME_CONFIG.SAVE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.unlockedUpTo === "number") {
+        if (parsed) {
           return {
-            unlockedUpTo: Math.max(1, Math.min(GAME_CONFIG.TOTAL_LEVELS, parsed.unlockedUpTo)),
+            unlockedUpTo: GAME_CONFIG.TOTAL_LEVELS,
             clearedIds: Array.isArray(parsed.clearedIds)
               ? parsed.clearedIds.filter((id) => id >= 1 && id <= GAME_CONFIG.TOTAL_LEVELS)
               : [],
@@ -57,7 +57,7 @@ export class GameController {
     } catch {
       // Safe fallback when storage is unavailable
     }
-    return { unlockedUpTo: 1, clearedIds: [] };
+    return { unlockedUpTo: GAME_CONFIG.TOTAL_LEVELS, clearedIds: [] };
   }
 
   _saveProgress() {
@@ -136,13 +136,13 @@ export class GameController {
   }
 
   getContinueLevelIndex() {
-    const unlockedId = this.progress.unlockedUpTo || 1;
-    const idx = this.levels.findIndex((l) => l.id === unlockedId);
-    return idx >= 0 ? idx : 0;
+    const clearedSet = new Set(this.progress.clearedIds || []);
+    const firstUnclearedIdx = this.levels.findIndex((l) => !clearedSet.has(l.id));
+    return firstUnclearedIdx >= 0 ? firstUnclearedIdx : 0;
   }
 
   resetProgress() {
-    this.progress = { unlockedUpTo: 1, clearedIds: [] };
+    this.progress = { unlockedUpTo: GAME_CONFIG.TOTAL_LEVELS, clearedIds: [] };
     this._saveProgress();
     this._syncLevelSelect();
   }

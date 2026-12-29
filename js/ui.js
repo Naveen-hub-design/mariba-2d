@@ -47,7 +47,7 @@ export class UIManager {
     };
 
     this._bindButtons();
-    this.renderLevelSelect(DEFAULT_LEVEL_META, 1, []);
+    this.renderLevelSelect(DEFAULT_LEVEL_META, GAME_CONFIG.TOTAL_LEVELS, []);
   }
 
   _bind(id, fn) {

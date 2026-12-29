@@ -26,7 +26,7 @@ function bootstrap() {
   ui = new UIManager({
     onPlay: () => {
       audio.unlock();
-      game.loadLevelByIndex(0);
+      game.loadLevelByIndex(game.getContinueLevelIndex());
     },
     onOpenLevels: () => {
       audio.unlock();
@@ -92,7 +92,12 @@ function bootstrap() {
     },
     onRestart: () => {
       const s = engine.getState();
-      if (s === GAME_STATES.PLAYING || s === GAME_STATES.FAILED || s === GAME_STATES.PAUSED) {
+      if (
+        s === GAME_STATES.PLAYING ||
+        s === GAME_STATES.FAILED ||
+        s === GAME_STATES.PAUSED ||
+        s === GAME_STATES.VICTORY
+      ) {
         game.restartCurrentLevel();
       }
     },

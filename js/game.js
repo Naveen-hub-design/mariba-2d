@@ -135,6 +135,18 @@ export class GameController {
     this._syncHud();
   }
 
+  getContinueLevelIndex() {
+    const unlockedId = this.progress.unlockedUpTo || 1;
+    const idx = this.levels.findIndex((l) => l.id === unlockedId);
+    return idx >= 0 ? idx : 0;
+  }
+
+  resetProgress() {
+    this.progress = { unlockedUpTo: 1, clearedIds: [] };
+    this._saveProgress();
+    this._syncLevelSelect();
+  }
+
   nextLevel() {
     const nextIdx = Math.min(this.levels.length - 1, this.currentLevelIndex + 1);
     this.loadLevelByIndex(nextIdx);

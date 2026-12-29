@@ -458,8 +458,22 @@ export class GameController {
           c.fillStyle = "rgba(20, 14, 30, 0.78)";
           c.strokeStyle = "rgba(201, 154, 73, 0.55)";
           c.lineWidth = 1.5;
+          const bx = info.width * 0.5 - 270;
+          const by = info.height - 156;
+          const bw = 540;
+          const bh = 32;
+          const br = 8;
           c.beginPath();
-          c.roundRect(info.width * 0.5 - 270, info.height - 156, 540, 32, 8);
+          c.moveTo(bx + br, by);
+          c.lineTo(bx + bw - br, by);
+          c.quadraticCurveTo(bx + bw, by, bx + bw, by + br);
+          c.lineTo(bx + bw, by + bh - br);
+          c.quadraticCurveTo(bx + bw, by + bh, bx + bw - br, by + bh);
+          c.lineTo(bx + br, by + bh);
+          c.quadraticCurveTo(bx, by + bh, bx, by + bh - br);
+          c.lineTo(bx, by + br);
+          c.quadraticCurveTo(bx, by, bx + br, by);
+          c.closePath();
           c.fill();
           c.stroke();
 

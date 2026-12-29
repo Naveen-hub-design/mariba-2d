@@ -36,6 +36,16 @@ export class UIManager {
     this.failedSub = document.getElementById("failed-sub");
     this.levelGrid = document.getElementById("level-grid");
 
+    this._lastHud = {
+      levelId: -1,
+      stageName: "",
+      delivered: -1,
+      target: -1,
+      integrity: -1,
+      maxIntegrity: -1,
+      isBeat: null,
+    };
+
     this._bindButtons();
     this.renderLevelSelect(DEFAULT_LEVEL_META, 1, []);
   }
@@ -151,25 +161,40 @@ export class UIManager {
   }
 
   updateHud({ levelId, stageName, delivered, target, integrity, maxIntegrity, isBeat }) {
-    if (this.hudLevel) {
+    if (this.hudLevel && this._lastHud.levelId !== levelId) {
       this.hudLevel.textContent = `${levelId} / ${GAME_CONFIG.TOTAL_LEVELS}`;
+      this._lastHud.levelId = levelId;
     }
-    if (this.hudStageName && stageName) {
+    if (this.hudStageName && stageName && this._lastHud.stageName !== stageName) {
       this.hudStageName.textContent = stageName;
+      this._lastHud.stageName = stageName;
     }
-    if (this.hudDelivered) {
+    if (
+      this.hudDelivered &&
+      (this._lastHud.delivered !== delivered || this._lastHud.target !== target)
+    ) {
       this.hudDelivered.textContent = `${delivered} / ${target}`;
+      this._lastHud.delivered = delivered;
+      this._lastHud.target = target;
     }
-    if (this.hudIntegrity && typeof maxIntegrity === "number") {
+    if (
+      this.hudIntegrity &&
+      typeof maxIntegrity === "number" &&
+      (this._lastHud.integrity !== integrity || this._lastHud.maxIntegrity !== maxIntegrity)
+    ) {
       this.hudIntegrity.innerHTML = "";
       for (let i = 0; i < maxIntegrity; i += 1) {
         const dot = document.createElement("span");
         dot.className = `integrity-ring${i >= integrity ? " is-lost" : ""}`;
         this.hudIntegrity.appendChild(dot);
       }
+      this._lastHud.integrity = integrity;
+      this._lastHud.maxIntegrity = maxIntegrity;
     }
-    if (this.hudBeatDot) {
-      this.hudBeatDot.classList.toggle("is-pulse", Boolean(isBeat));
+    const beatBool = Boolean(isBeat);
+    if (this.hudBeatDot && this._lastHud.isBeat !== beatBool) {
+      this.hudBeatDot.classList.toggle("is-pulse", beatBool);
+      this._lastHud.isBeat = beatBool;
     }
   }
 

@@ -1,0 +1,91 @@
+/* Marimba Archimedes — Base Foundation Styles (Phase 3) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #140f1d;
+  --bg-vault: #241932;
+  --sandstone: #d8b888;
+  --rosewood: #6e2d24;
+  --brass: #c99a49;
+  --brass-bright: #f0ca72;
+  --water: #38c6e8;
+  --water-deep: #146c9e;
+  --danger: #e2534a;
+  --text-light: #f6eedc;
+  --text-muted: #bfb09a;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, var(--bg-vault), var(--bg-deep) 75%);
+  color: var(--text-light);
+  font-family: Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.stage-wrapper {
+  position: relative;
+  width: min(100%, 1280px);
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 24px);
+  background: #1b1327;
+  border: 2px solid var(--brass);
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boot-banner {
+  text-align: center;
+  padding: 20px 32px;
+  background: rgba(20, 15, 29, 0.72);
+  border: 1px solid rgba(201, 154, 73, 0.6);
+  border-radius: 8px;
+}
+
+.boot-banner h1 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: 0.08em;
+  color: var(--brass-bright);
+  margin-bottom: 6px;
+}
+
+.boot-banner p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
